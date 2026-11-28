@@ -364,8 +364,9 @@ class ScmApi:
 
             if not isinstance(data, list):
                 raise ApiError(f'Malformed response, {item_key} is not list')
-            if not isinstance(total, int):
-                raise ApiError('Malformed response, total is not int')
+            if type(total) is not int or total < 0:
+                raise ApiError(
+                    'Malformed response, total is not an integer >= 0')
 
             current = len(data)
 
