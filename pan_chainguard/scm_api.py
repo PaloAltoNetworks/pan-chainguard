@@ -356,6 +356,9 @@ class ScmApi:
                 raise ApiError(
                     f'Malformed response, invalid JSON: {text}') from e
 
+            if not isinstance(obj, dict):
+                raise ApiError('Malformed response, not an object')
+
             try:
                 data = obj[item_key]
                 total = obj['total']
