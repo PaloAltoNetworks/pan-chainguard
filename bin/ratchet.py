@@ -220,19 +220,21 @@ def root_history_validate(history):
                 seen[sha256] = (name, item_idx + 1)
                 for field in CERT_ITEM_FIELDS:
                     value = item.get(field)
-                    if value is not None and not isinstance(value, str):
+                    if value is not None and (not isinstance(value, str) or
+                                              not value):
                         raise ValueError(
                             'root history event %d %s item %d'
-                            ' %s is not a string' %
+                            ' %s is not a non-empty string' %
                             (idx + 1, name, item_idx + 1, field))
             if idx == 0 and items:
                 raise ValueError(
                     'root history event 1 (initial) %s is not empty' % name)
 
         description = event.get('description')
-        if not isinstance(description, str):
+        if not isinstance(description, str) or not description:
             raise ValueError(
-                'root history event %d description is not a string' %
+                'root history event %d description is not a non-empty'
+                ' string' %
                 (idx + 1))
 
         if idx > 0:
