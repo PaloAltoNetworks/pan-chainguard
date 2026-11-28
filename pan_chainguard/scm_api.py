@@ -189,8 +189,7 @@ class ScmApi:
         if timeout is not None:
             kwargs['timeout'] = timeout
         if ssl_context is not None:
-            kwargs['connector'] = aiohttp.TCPConnector(
-                ssl_context=ssl_context)
+            kwargs['connector'] = aiohttp.TCPConnector(ssl=ssl_context)
 
         if (logging.getLogger(__name__).getEffectiveLevel() in
            [DEBUG1, DEBUG2, DEBUG3]):
