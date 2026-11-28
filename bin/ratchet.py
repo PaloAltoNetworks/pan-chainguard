@@ -498,7 +498,6 @@ details {{
 </head>
 <body>
 {heading}<table>
-<table>
 <thead>
 <tr>
 <th>Date</th>
