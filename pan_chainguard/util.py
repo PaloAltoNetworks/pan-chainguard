@@ -155,6 +155,9 @@ def read_cert_archive(*,
                 if member.name in ['root', 'intermediate']:
                     continue
                 cert_type, sha256 = parse_name(member.name)
+                if not member.isfile():
+                    raise UtilError(
+                        'not a regular file in archive: %s' % member.name)
                 f = tar.extractfile(member)
                 content = f.read()
                 data[sha256] = (cert_type, content)
